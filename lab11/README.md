@@ -101,11 +101,13 @@ skipping the item, the value for taking it, and the resulting cell value.
 
 | Cell | Skip | Take | Result |
 |---|---|---|---|
-| `dp[2][5]` | TODO | TODO | TODO |
-| `dp[2][10]` | TODO | TODO | TODO |
-| `dp[3][10]` | TODO | TODO | TODO |
+| `dp[2][5]` | 0 | 20 | 20 |
+| `dp[2][10]` | 30 | 20 | 30 |
+| `dp[3][10]` | 30 | 40 | 40 |
 
 Which items produce the final answer? Give their total weight and value.
+
+Items 2 and 3 produce the final answer of 40. Both items have a weight of 5 and a value of 20 (20+20=40). 
 
 **TODO**
 
@@ -143,18 +145,18 @@ Keep all inputs unchanged.
 1.  Derive the time and space bounds for building the table in terms of `n`
     and `W`. Give the traceback time separately.
 
-    **TODO**
+The time bound for building the table is O(n * W) and space bounds for building the table is O(n * W) and the traceback time in O(n). 
 
 2.  A positive capacity stored in `b` binary bits can be as large as
     `2^b - 1`. Why is the table algorithm called *pseudo-polynomial*? What
     happens to its number of columns as `b` grows?
 
-    **TODO**
+The table algorithm is called *pseudo-polynomial* because it is NP hard, no true polynomial time algorithm is known to exist for it, W is in terms of its binary input size. As b increases the number of columns grows expontentially. 
 
 3.  Memoization would instead start at `dp[n][W]` and save only the cells
     that the recursion reaches. Give one advantage of each approach.
 
-    **TODO**
+Memoization is linear time, it's advantage is that it computes only the required subproblems which saves time and memory. While tabulation's advantage is that it computes all table entries in order. 
 
 ---
 
@@ -229,7 +231,14 @@ made, and any character recorded. Stop when either index reaches zero.
 Give the final subsequence. Explain the move from `(3, 4)` using the two
 neighboring values.
 
-**TODO**
+1. `(4, 5)`, B = B: record B, diagonal
+2. `(3, 4)`, C ≠ A, left
+3. `(3, 3)`, C = C: record C, diagonal
+4. `(2, 2)`, B ≠ D, left
+5. `(2, 1)`, B = B: record B, diagonal
+
+final subsequence: BCB
+The `(3, 4)` move is compared to the neighbors c[2][4] going up and c [3][3] going left because c does not equal A so it cannot be diagonal. 
 
 ### 2.2 Implementation and analysis
 
@@ -244,12 +253,14 @@ Empty input strings are valid and have an empty LCS. Keep inputs unchanged.
 1.  For strings of lengths `m` and `n`, derive the table's time and space
     bounds and the traceback time.
 
-    **TODO**
+For strings of lengths `m` and `n`, the table's time and space bounds are O(m * n) and the traceback time is O(m+n).
+
+
 
 2.  If we only needed the length, which rows would we need to keep while
     computing a new row?
 
-    **TODO**
+The previous and current row would need to be kept. 
 
 ---
 
@@ -321,14 +332,14 @@ Use the lecture network with `s = 0`, `A = 1`, `B = 2`, and `t = 3`:
 | Round | Path | Bottleneck | Total flow |
 |---|---|---|---|
 | 1 | `s -> A -> t` | 7 | 7 |
-| 2 | TODO | TODO | TODO |
-| 3 | TODO | TODO | TODO |
+| 2 | `s -> B -> t` | 8 | 15 |
+| 3 | `s -> A -> B -> t` | 2 | 17 |
 
 After round 3, BFS cannot reach `t`. Which vertices can it reach? Use them
 as `S`. List the edges from `S` to `T` and add their capacities. How does
 this compare with the total flow?
 
-**TODO**
+The vertices it can reach are S = {s, A, B}. The edges from `S` to `T` and add their capacities. The two edges from `S` to `T` are  `A` to `T` whose capacity is 7 and `B` to `T` whose capacity is 10. This compares to the total flow of 17 as the maximum flow is equal to the minimum flow (10+7 = 17).
 
 ### 3.2 Implementation and analysis
 
@@ -341,19 +352,19 @@ flow matrix. Keep `capacity` unchanged.
 1.  Why do we add `b` to `residual[v][u]`? What can go wrong without
     backward edges?
 
-    **TODO**
+We add `b` to `residual[v][u]` to make the backward edge to prevent overflows. Without the backward edges the algorithms flow will be stuck. 
 
 2.  Consider the diamond network with `s -> A`, `s -> B`, `A -> t`, and
     `B -> t`, each with capacity `C`, plus `A -> B` with capacity 1. How
     many rounds does Edmonds–Karp take? Why could a version that picks *any*
     augmenting path take `2C` rounds?
 
-    **TODO**
+Edmonds–Karp can take 2 rounds. A version that picks *any* augmenting path takes `2C` rounds because it could keep choosing paths that use the edge `A -> B` which has a capacity of 1. 
 
 3.  Edmonds–Karp performs `O(VE)` rounds, and each call to `bfs_path` may
     scan the whole matrix. Give the total running time.
 
-    **TODO**
+The whole running time is O(V * E^2).
 
 ---
 
